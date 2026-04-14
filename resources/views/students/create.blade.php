@@ -1,43 +1,90 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Create Student</title>
-</head>
-<body>
+@extends('layouts.main')
 
-    <h1>Add New Student</h1>
+@section('title', 'Create Student')
 
-    @if(session('success'))
-        <p style="color: green;">{{ session('success') }}</p>
+@section('content')
+    @if($errors->any())
+        @foreach($errors->all() as $error)
+            <div class="alert alert-danger mb-3" role="alert">
+                {{ $error }}
+            </div>
+        @endforeach
     @endif
 
-    @if($errors->any())
-        <div style="color: red;">
-            <ul>
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
+    @if(session('success'))
+        <div class="alert alert-success mb-3" role="alert">
+            {{ session('success') }}
         </div>
     @endif
 
-    <form method="POST" action="{{ route('students.store') }}">
-        @csrf
+    <div class="row justify-content-center">
+        <div class="col-lg-12">
+            <h1 class="mb-3">Create page</h1>
 
-        <label>First Name:</label><br>
-        <input type="text" name="first_name" value="{{ old('first_name') }}"><br><br>
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-4 p-md-5">
+                    <h2 class="h3 text-center mb-4">Add Student</h2>
 
-        <label>Last Name:</label><br>
-        <input type="text" name="last_name" value="{{ old('last_name') }}"><br><br>
+                    <form method="POST" action="{{ route('students.store') }}">
+                        @csrf
 
-        <label>Email:</label><br>
-        <input type="email" name="email" value="{{ old('email') }}"><br><br>
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label" for="first_name">First name</label>
+                                <input
+                                    type="text"
+                                    id="first_name"
+                                    name="first_name"
+                                    class="form-control"
+                                    value="{{ old('first_name') }}"
+                                    placeholder="First name"
+                                >
+                            </div>
 
-        <label>Phone:</label><br>
-        <input type="text" name="phone" value="{{ old('phone') }}"><br><br>
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label" for="last_name">Last name</label>
+                                <input
+                                    type="text"
+                                    id="last_name"
+                                    name="last_name"
+                                    class="form-control"
+                                    value="{{ old('last_name') }}"
+                                    placeholder="Last name"
+                                >
+                            </div>
+                        </div>
 
-        <button type="submit">Save Student</button>
-    </form>
+                        <div class="mb-4">
+                            <label class="form-label" for="email">E-mail</label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                class="form-control"
+                                value="{{ old('email') }}"
+                                placeholder="E-mail"
+                            >
+                        </div>
 
-</body>
-</html>
+                        <div class="mb-4">
+                            <label class="form-label" for="phone">Phone</label>
+                            <input
+                                type="text"
+                                id="phone"
+                                name="phone"
+                                class="form-control"
+                                value="{{ old('phone') }}"
+                                placeholder="Phone number"
+                            >
+                        </div>
+
+                        <div class="d-flex flex-wrap gap-2">
+                            <button type="submit" class="btn btn-primary">Save Student</button>
+                            <a href="{{ route('students.index') }}" class="btn btn-outline-secondary">View Students</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection

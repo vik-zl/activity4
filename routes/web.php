@@ -8,13 +8,17 @@ Route::get('/', function () {
 });
 
 Route::get('/about', function () {
-    return "This is the about page";
+    return view('about');
 });
 
 Route::get('/student/{name}', function ($name) {
-    return "Student name: " . $name;
+    return view('student-name', compact('name'));
 });
 
 Route::get('/students', [StudentController::class, 'index'])->name('students.index');
 Route::get('/students/create', [StudentController::class, 'create'])->name('students.create');
 Route::post('/students', [StudentController::class, 'store'])->name('students.store');
+
+Route::get('/students/{id}/edit', [StudentController::class, 'edit'])->name('students.edit');
+Route::put('/students/{id}', [StudentController::class, 'update'])->name('students.update');
+Route::delete('/students/{id}', [StudentController::class, 'destroy'])->name('students.destroy');
